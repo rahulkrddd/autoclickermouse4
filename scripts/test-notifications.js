@@ -1,0 +1,14 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const load=f=>fs.readFileSync(require('node:path').join(__dirname,'..',f),'utf8');
+async function probe({path='/',query='',marker,standalone=false,installEvent=false,enabled=true}={}){
+ const nodes=[],events={},tasks=[],store=new Map(),session=new Map(marker?[['store-push-completed-order',marker]]:[]);let requests=0;
+ const storage=m=>({getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v)});
+ const ctx={isSecureContext:true,PushManager(){},URLSearchParams,location:{host:'store.test',pathname:path,search:query},navigator:{userAgent:'test',serviceWorker:{}},Notification:{permission:'default',requestPermission(){requests++;return Promise.resolve('denied');}},matchMedia:()=>({matches:standalone}),setTimeout:fn=>(tasks.push(fn),1),localStorage:storage(store),sessionStorage:storage(session),fetch:async()=>({ok:true,json:async()=>({enabled})}),addEventListener:(name,fn)=>{events[name]=fn;},document:{readyState:'complete',body:{append:node=>nodes.push(node)},querySelector:()=>nodes[0],createElement:()=>({remove(){},querySelector(){return {};},setAttribute(){}})}};ctx.window=ctx;
+ vm.runInNewContext(load('public/js/push-optin.js'),ctx);if(installEvent)events.appinstalled();while(tasks.length)await tasks.shift()();await new Promise(setImmediate);return {shown:nodes.length,permissionRequests:requests};
+}
+test('no initial permission request or opt-in while browsing',async()=>assert.deepEqual(await probe(),{shown:0,permissionRequests:0}));
+test('query parameters alone do not open the checkout invitation',async()=>assert.equal((await probe({path:'/my-orders',query:'?orderId=TEST'})).shown,0));
+test('successful checkout marker exposes the invitation in browser without native prompt',async()=>assert.deepEqual(await probe({path:'/my-orders',query:'?orderId=TEST',marker:'TEST'}),{shown:1,permissionRequests:0}));
+test('install event and installed PWA launch offer opt-in; disabled configuration does not',async()=>{assert.equal((await probe({installEvent:true})).shown,1);assert.equal((await probe({standalone:true})).shown,1);assert.equal((await probe({installEvent:true,enabled:false})).shown,0);});
+test('push endpoint and destination validation restricts sending destinations',()=>{const module={exports:{}};vm.runInNewContext(load('services/pushNotifications.js'),{module,URL,process,console,require:x=>x==='../config/site'?{siteId:'test-site'}:x.startsWith('../models/')?{}:require(x)});const p=module.exports;assert.throws(()=>p.validateSubscription({endpoint:'https://example.test/'}));assert.throws(()=>p.validateCampaign({title:'Test',message:'Test',destination:'/admin'}));assert.equal(p.validateCampaign({title:'Test',message:'Test',destination:'/offers'}).destination,'/offers');});

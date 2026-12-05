@@ -1,0 +1,81 @@
+#coForm .co-payment-choices{display:grid;gap:.5rem;min-width:0;margin:0 0 1rem;padding:.6rem .85rem;border:1px solid #ead2dc;border-radius:12px}
+#coForm .co-payment-choices legend{font-weight:700;padding:0 .25rem}
+#coForm .co-payment-choices label{display:flex;gap:.55rem;align-items:center;min-height:42px;cursor:pointer}
+#coForm .co-payment-choices input{width:1.1rem;height:1.1rem;accent-color:#c44f7a}
+#coForm .co-payment-choices [hidden]{display:none!important}
+#coForm .co-method-unavailable{opacity:.65;cursor:not-allowed}
+.detail-fulfillment-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin:.55rem 0}
+.detail-fulfillment-badges:empty{display:none}
+
+#coForm .co-inline-fx-v1[hidden]{display:none!important}
+#coForm .co-inline-fx-v1{padding:1rem;margin:0 0 1rem;border:1px solid #dfbdcb;border-radius:12px;background:#fff8fb;color:#382332}
+#coForm .co-inline-fx-v1 p{margin:.5rem 0}
+#coForm .co-inline-fx-v1 small{display:block;margin:.35rem 0 .7rem}
+#coForm .co-order-items{margin:0 0 1rem;border:1px solid #e5d8df;border-radius:12px;padding:.65rem .9rem}
+#coForm .co-order-items summary{cursor:pointer;font-weight:700;padding:.25rem 0}
+#coForm .co-order-items[open] .checkout-product-list{margin-top:.65rem}
+#coForm .co-payment-select select{display:block;width:100%;min-height:44px}
+#directCheckoutModal .checkout-title{display:flex;align-items:center;gap:8px;padding-inline-end:42px;flex-wrap:wrap}
+#directCheckoutModal .co-header-tools{display:inline-flex;align-items:center;gap:4px}
+#directCheckoutModal .co-tool{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border-radius:9px;border:1px solid #e7c9d7;background:#fff5fa;color:#8e3259;cursor:pointer}
+#directCheckoutModal .co-tool svg{width:15px;height:15px;pointer-events:none}
+#directCheckoutModal .co-tool[aria-expanded=true]{background:#f4dae6;border-color:#c44f7a}
+#directCheckoutModal .co-tool-total{background:#edf5ff;color:#164985;border-color:#bfd6f5}
+#directCheckoutModal .co-tool-total[aria-expanded=true]{background:#194e8d;color:#fff;border-color:#194e8d}
+#directCheckoutModal .co-tool:focus-visible{outline:2px solid #1b5ca9;outline-offset:2px}
+#coForm #co_items_panel[hidden],#coForm #co_inline_fx[hidden]{display:none!important}
+#coForm #co_inline_fx{background:#edf5ff;border-color:#bfd6f5;color:#17365c;padding:14px;border-radius:12px}
+#coForm #co_inline_fx h3{color:#163f75;margin:0 0 .55rem;font-size:1rem}
+#coForm .co-charge-rows{margin:0 0 .5rem;font-variant-numeric:tabular-nums}
+#coForm .co-charge-rows>div{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;padding:.4rem 0}
+#coForm .co-charge-rows dd{margin:0;text-align:right}
+#coForm .co-charge-total{border-top:1px solid #aec9ec;margin-top:.2rem;font-weight:800}
+#coForm #co_inline_fx small{color:#375578}
+#directCheckoutModal .co-tool[hidden],#coForm .co-currency-panel[hidden]{display:none!important}
+#coForm .co-currency-panel{display:grid;gap:6px;margin:0 0 12px;padding:12px;border:1px solid #dfbdcb;border-radius:12px;background:#fff6fa;color:#402030}
+#coForm .co-currency-panel label{font-weight:700}
+#coForm .co-currency-panel select{min-height:44px;width:100%;font-size:16px}
+#coForm .co-currency-panel small{line-height:1.45}
+/* Country-aware postal validation */
+.co-address-dynamic select,#co_country,#co_state,#co_city_choice,#co_state_choice{width:100%;min-height:44px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#0f172a}
+.co-postal-status{display:block;min-height:0;margin-top:1px;color:#166534;font-size:.74rem;font-weight:400;line-height:normal}
+.co-postal-status.is-error{color:#b91c1c}
+@media (prefers-color-scheme:dark){.co-address-dynamic select,#co_country,#co_state,#co_city_choice,#co_state_choice{background:#111827;color:#f8fafc;border-color:#475569}}/* Country-aware checkout address controls */
+#coForm #co_state,#coForm select#co_state{
+  display:block;width:100%;min-height:54px;box-sizing:border-box;
+  padding:12px 44px 12px 16px;border:1px solid #cbd5e1;border-radius:14px;
+  background-color:#fff;color:#0f172a;font:inherit;line-height:1.35;
+  -webkit-appearance:none;-moz-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;background-size:18px;
+}
+#coForm #co_state:focus{outline:none;border-color:#93c5fd;box-shadow:0 0 0 3px rgba(59,130,246,.14)}
+#coForm #co_state option{background:#fff;color:#0f172a}
+#coForm .field-error{display:block;min-height:15px;margin-top:0;color:#b91c1c;font-size:.74rem;font-weight:400;line-height:normal}
+#coForm .field-error:empty{visibility:hidden}
+@media (max-width:600px){#coForm #co_state,#coForm select#co_state{min-height:52px;font-size:16px;background-color:#fff;color:#0f172a}}
+
+#coForm #co_postal_status:empty{display:none}
+#coForm #co_postal_error:empty{display:none;min-height:0}/* Deterministic checkout validation states */
+#coForm .validation-field{position:relative}
+#coForm .validation-field>input,#coForm .validation-field>textarea,#coForm .validation-field>select{padding-right:46px}
+#coForm .field-error,#coForm .co-postal-status{display:block;min-height:15px;margin-top:3px!important;margin-bottom:0;color:#b91c1c;font-size:.74rem;font-weight:400;line-height:15px}
+#coForm .co-postal-status{color:#166534}
+#coForm .field-error:empty,#coForm .co-postal-status:empty{visibility:hidden}
+#coForm .valid-tick{position:absolute;right:16px;top:44px;color:#15803d;font-size:21px;font-weight:900;line-height:1;opacity:0;pointer-events:none;z-index:3}
+#coForm .validation-field.is-valid .valid-tick{opacity:1}
+#coForm .validation-field.is-invalid .valid-tick{opacity:0!important}
+#coForm .validation-field.is-valid>input,#coForm .validation-field.is-valid>textarea,#coForm .validation-field.is-valid>select{border-color:#16a34a!important;background-color:#f0fdf4!important}
+#coForm .validation-field.is-invalid>input,#coForm .validation-field.is-invalid>textarea,#coForm .validation-field.is-invalid>select{border-color:#dc2626!important;background-color:#fff!important}
+#coForm .co-select-validation>select{padding-right:78px!important}
+#coForm .co-select-validation>.valid-tick{right:45px}
+/* Exact-field validation: never inherit a parent validation state */
+#coForm .validation-field>.valid-tick{opacity:0}
+#coForm .validation-field.is-valid:not(.is-invalid)>.valid-tick{opacity:1}
+#coForm .validation-field.is-invalid>.valid-tick{opacity:0!important}
+#coForm .validation-field.is-valid:not(.is-invalid)>input,
+#coForm .validation-field.is-valid:not(.is-invalid)>textarea,
+#coForm .validation-field.is-valid:not(.is-invalid)>select{border-color:#16a34a!important;background-color:#f0fdf4!important}
+#coForm .validation-field:not(.is-valid)>input,
+#coForm .validation-field:not(.is-valid)>textarea,
+#coForm .validation-field:not(.is-valid)>select{background-color:#fff}

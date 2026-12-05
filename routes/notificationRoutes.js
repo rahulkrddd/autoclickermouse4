@@ -1,0 +1,13 @@
+'use strict';
+const {siteId}=require('../config/site');const push=require('../services/pushNotifications');const Sub=require('../models/PushSubscription'),Campaign=require('../models/NotificationCampaign');
+module.exports=function(app,auth,limit){
+ const error=(s,e)=>s.status(e.status||500).json({message:e.status?e.message:'Notification request could not be completed'});
+ const sameOrigin=(q,s,n)=>{const security=require('../services/requestSecurity');return q.is('application/json')&&security.allowedOrigins(q).has(security.parseOrigin(q.get('origin')))?n():s.status(403).json({message:'Store origin is not allowed'});};
+ app.get('/api/push/config',(q,s)=>s.set('Cache-Control','no-store').json({enabled:push.ready(),publicKey:push.ready()?process.env.WEB_PUSH_VAPID_PUBLIC_KEY:null}));
+ app.post('/api/push/subscribe',limit(60000,20),sameOrigin,async(q,s)=>{try{if(!push.ready())return s.status(503).json({message:'Push is not configured'});await push.save(q.body.subscription,q.body.preferences);s.json({ok:true});}catch(e){error(s,e);}});
+ app.post('/api/push/unsubscribe',limit(60000,20),sameOrigin,async(q,s)=>{try{await push.unsubscribe(q.body.endpoint);s.json({ok:true});}catch(e){error(s,e);}});
+ app.get('/admin/notifications/overview',auth,async(q,s)=>{try{const [subscribers,campaigns]=await Promise.all([Sub.countDocuments({siteId,active:true,'preferences.offers':true}),Campaign.find({siteId}).sort({createdAt:-1}).limit(30).select('-__v').lean()]);s.json({subscribers,campaigns,enabled:push.ready()});}catch(e){error(s,e);}});
+ app.post('/admin/notifications/campaigns',auth,async(q,s)=>{try{if(!push.ready())return s.status(503).json({message:'Configure VAPID keys before sending'});const body=push.validateCampaign(q.body);const doc=await Campaign.create({...body,siteId,actor:q.session.adminId});s.status(201).json({campaign:doc});}catch(e){error(s,e);}});
+ app.post('/admin/notifications/test',auth,async(q,s)=>{try{const body=push.validateCampaign(q.body);const endpoint=String(q.body.endpoint||'');const record=await Sub.findOne({siteId,endpointHash:require('node:crypto').createHash('sha256').update(endpoint).digest('hex'),active:true});if(!record)return s.status(404).json({message:'Subscribe this browser first'});const result=await push.deliverDetailed({...body,_id:'test'},record);s.json(result);}catch(e){error(s,e);}});
+ app.post('/admin/notifications/campaigns/:id/cancel',auth,async(q,s)=>{try{const item=await Campaign.findOneAndUpdate({_id:q.params.id,siteId,status:'scheduled'},{$set:{status:'cancelled'}},{new:true});if(!item)return s.status(409).json({message:'Campaign cannot be cancelled'});s.json({ok:true});}catch(e){error(s,e);}});
+};

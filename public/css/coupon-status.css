@@ -1,0 +1,27 @@
+#coupons .coupon-status-filters{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+#coupons [data-coupon-status]{--coupon-fg:#344155;--coupon-bg:#e9edf4;--coupon-line:#c5ceda}
+#coupons [data-coupon-status=active]{--coupon-fg:#166534;--coupon-bg:#dcfce7;--coupon-line:#86c89c}
+#coupons [data-coupon-status=scheduled]{--coupon-fg:#1d4ed8;--coupon-bg:#dbeafe;--coupon-line:#8db6ec}
+#coupons [data-coupon-status=inactive]{--coupon-fg:#b91c1c;--coupon-bg:#fee2e2;--coupon-line:#eaa4a4}
+#coupons [data-coupon-status=expired]{--coupon-fg:#475569;--coupon-bg:#e2e8f0;--coupon-line:#aab7ca}
+#coupons .coupon-filter-chip,#coupons .coupon-status-badge{font:inherit;font-weight:700;color:var(--coupon-fg);background:var(--coupon-bg);border:1px solid transparent;border-radius:10px;cursor:pointer}
+#coupons .coupon-filter-chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:7px 11px}
+#coupons .coupon-filter-chip small{min-width:1.55em;border-radius:999px;background:#ffffffa8;text-align:center;padding:2px 5px}
+#coupons .coupon-filter-chip[aria-pressed=true]{border-color:var(--coupon-line);box-shadow:inset 0 0 0 1px var(--coupon-fg)}
+#coupons .coupon-filter-chip[data-coupon-status=all][aria-pressed=true]{background:#263652;color:#fff;border-color:#263652}
+#coupons .coupon-filter-chip[data-coupon-status=all][aria-pressed=true] small{background:#ffffff33}
+#coupons .coupon-status-badge{padding:6px 10px;min-height:36px;font-size:.86rem}
+#coupons .coupon-status-badge:hover,#coupons .coupon-filter-chip:hover{border-color:var(--coupon-line)}
+#coupons :is(.coupon-filter-chip,.coupon-status-badge):focus-visible{outline:2px solid #263652;outline-offset:3px}
+#coupons .coupon-status-date{margin:8px 0 0;color:#475569;font-size:.86rem}
+#coupons .coupon-card .coupon-actions .coupon-feature-action{background:#fff7fa;color:#a52658;border-color:#dfa0b8}
+#coupons .coupon-card .coupon-actions .coupon-feature-action:hover{background:#fce8f0}
+#coupons .coupon-card .coupon-actions .coupon-campaign-action{background:#f8fafc;color:#3f4a68;border-color:#cbd2e1}
+#coupons .coupon-card .coupon-actions .coupon-campaign-action:hover{background:#eef2f7}
+#coupons .coupon-actions svg{vertical-align:middle;margin-right:3px}
+#coupons .coupon-card-main{min-width:0;overflow-wrap:anywhere}
+.offer-workspace .campaign-prelaunch{padding:10px 12px;border:1px solid #dbe5f1;border-radius:10px;background:#f5f9ff;color:#263652}
+.offer-workspace .campaign-prelaunch span{display:flex;align-items:center;gap:8px}
+.offer-workspace .campaign-prelaunch input[type=checkbox]{width:1rem;height:1rem;margin:0;accent-color:#1d4ed8}
+.offer-workspace .campaign-prelaunch small{display:block;margin-top:5px;color:#475569}
+@media(max-width:640px){#coupons .coupon-status-filters{gap:6px}#coupons .coupon-filter-chip{padding-inline:9px}#coupons .coupon-card .coupon-actions{display:flex;flex-wrap:wrap;justify-content:flex-start;max-width:100%}}
