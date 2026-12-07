@@ -1,0 +1,101 @@
+/* One customer navigation style, including native My Orders button. */
+body .nav .navlinks:has(> #ordersBtn) > :is(a,button),
+body .nav .navlinks > a.store-home {
+  appearance:none; display:inline-flex!important; align-items:center; justify-content:center;
+  gap:6px; min-height:44px; box-sizing:border-box; padding:6px clamp(6px,1vw,13px)!important;
+  margin:0!important; border:0!important; border-radius:8px; background:transparent!important;
+  color:var(--ink,#26202a)!important; -webkit-text-fill-color:currentColor!important;
+  font-family:inherit!important; font-size:clamp(.79rem,1vw,.92rem)!important;
+  font-weight:700!important; line-height:1.2!important; text-decoration:none!important;
+  box-shadow:none!important; white-space:nowrap; vertical-align:middle; cursor:pointer;
+}
+body .nav .navlinks:has(> #ordersBtn) > :is(a,button):hover,
+body .nav .navlinks > a.store-home:hover {background:#c44f7a16!important;color:#7c284b!important}
+body .nav .navlinks > .store-home:focus-visible, body .nav .navlinks > #ordersBtn:focus-visible {outline:2px solid #9b3860;outline-offset:2px}
+/* Isolate shared footer from older block/inline overrides and theme link styles. */
+body footer.footer.store-footer {
+  display:flex!important; flex-direction:row!important; flex-wrap:nowrap!important;
+  justify-content:center!important; align-items:center!important; gap:0 20px;
+  box-sizing:border-box; width:100%; max-width:100%; min-width:0; min-height:0!important;
+  margin:24px 0 0; padding:5px 12px!important; background:#29202a; color:#fff;
+  font:600 .875rem/1.35 system-ui,sans-serif!important; white-space:normal!important; text-align:center;
+}
+body footer.footer.store-footer .store-footer-links {
+  display:flex!important; flex:none; flex-flow:row nowrap!important; align-items:center!important;
+  justify-content:center; gap:0 15px; width:auto!important; margin:0!important; padding:0!important;
+  min-height:0!important; position:static!important; background:transparent!important; box-shadow:none!important;
+}
+body footer.footer.store-footer .store-footer-links > :is(a,button) {
+  appearance:none; display:inline-flex!important; align-items:center!important; justify-content:center;
+  flex:none; box-sizing:border-box; min-height:44px!important; padding:0!important; margin:0!important;
+  border:0!important; background:transparent!important; box-shadow:none!important; border-radius:0;
+  color:inherit!important; -webkit-text-fill-color:currentColor!important;
+  font:inherit!important; text-decoration:none; white-space:nowrap; cursor:pointer;
+}
+body footer.footer.store-footer .store-footer-links > :is(a,button):hover {text-decoration:underline}
+.store-footer .store-copyright {min-width:0;overflow-wrap:anywhere}
+.store-footer :focus-visible,.store-install-toast button:focus-visible,.store-admin-dialog :is(button,input):focus-visible,.contact-page a:focus-visible{outline:2px solid #c44f7a;outline-offset:3px}
+a.brand .site-brand-logo {object-fit:contain;flex:none}
+@media(max-width:600px){body footer.footer.store-footer{flex-wrap:wrap!important;gap:0 13px;padding:7px 10px!important}body footer.footer.store-footer .store-footer-links{gap:0 12px;font-size:.83rem}}
+.contact-page footer.footer.store-footer{margin-top:auto}
+.store-install-toast{position:fixed;z-index:1200;inset:auto max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) auto;max-width:min(390px,calc(100% - 24px));box-sizing:border-box;display:flex;align-items:center;gap:9px;padding:12px;background:#fff;color:#292029;border:1px solid #ecd6e2;border-radius:14px;box-shadow:0 8px 28px #2a112439;font:500 .88rem/1.4 system-ui,sans-serif}.store-install-toast[hidden],.store-install-toast button[hidden]{display:none!important}.store-install-toast div{min-width:0;flex:1}.store-install-toast strong{font-weight:790}.store-install-toast p{margin:3px 0 0;color:#604c59}.store-install-toast button,.store-admin-dialog button{font:inherit;border:0;border-radius:8px;min-height:44px;cursor:pointer}.store-install-toast [data-install],.store-admin-dialog [type=submit]{background:#943253;color:#fff;font-weight:750;padding:6px 11px}.store-install-toast [data-dismiss],.store-admin-dialog [data-dismiss]{background:#fbeaf3;color:#70243f;min-width:44px;font-size:1.3rem}
+.store-admin-dialog{box-sizing:border-box;width:min(420px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;padding:20px;background:#fff;color:#261f27;border:1px solid #eadbe3;border-radius:15px;font:500 1rem/1.45 system-ui,sans-serif}.store-admin-dialog::backdrop{background:#25112188}.store-admin-dialog form,.store-admin-dialog label{display:grid;gap:9px}.store-admin-dialog form{gap:13px}.store-dialog-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}.store-dialog-heading h2{margin:0}.store-admin-dialog input{width:100%;min-height:44px;padding:8px 10px;border:1px solid #dac8d2;border-radius:9px;box-sizing:border-box}.store-admin-dialog p{margin:0}.store-admin-dialog p:empty{display:none}
+body.contact-page{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#fffbfd;color:#292028;font:16px/1.5 system-ui,sans-serif}.contact-page>header{background:#fff;border-bottom:1px solid #ecdee6}.contact-shell{width:min(1050px,calc(100% - 30px));margin-inline:auto}.contact-top{min-height:65px;display:flex;gap:10px;justify-content:space-between;align-items:center}.contact-top a{color:#852c4d;text-decoration:none;font-weight:740}.contact-brand{display:flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere}.contact-hero{padding:clamp(20px,6vw,60px);background:linear-gradient(120deg,#fff,#faeaf2);border:1px solid #ecdee6;border-radius:23px;margin-block:24px}.contact-hero h1{font-size:clamp(2.2rem,8vw,4.3rem);line-height:1.05;margin:5px 0 12px;letter-spacing:-.045em}.contact-hero p{margin:0;color:#624c59}.contact-hero p:first-child{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:#8a2b4c}.contact-shell section:not(.contact-hero){margin-block:20px}.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.contact-card,.contact-order,.contact-empty{display:flex;align-items:center;gap:12px;min-width:0;padding:14px;border:1px solid #ecdee6;border-radius:14px;background:#fff;text-decoration:none;color:#292028;overflow-wrap:anywhere}.contact-card span:nth-child(2){min-width:0;flex:1}.contact-card small{display:block;margin-top:4px;color:#624c59}.contact-icon{width:42px;height:42px;display:grid;place-items:center;flex:none;background:#f7eaf1;border-radius:11px}.contact-card:is(a):hover{border-color:#c44f7a;background:#fdf1f7}.contact-order{justify-content:space-between;flex-wrap:wrap}.contact-order h2{margin:0;font-size:1.17rem}.contact-order a{color:#872c50;font-weight:740}.contact-page .store-footer{margin-top:auto}
+/* Keep the previous compact one-line footer. */
+body footer.footer.store-footer{flex-wrap:nowrap!important;gap:0 8px;padding-inline:8px!important;overflow-x:auto;overscroll-behavior-inline:contain}
+body footer.footer.store-footer .store-copyright{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body footer.footer.store-footer .store-footer-links{gap:0!important;font-size:inherit;white-space:nowrap}
+body footer.footer.store-footer .store-footer-links>:is(a,button){padding-inline:7px!important;position:relative}
+body footer.footer.store-footer .store-footer-links>:is(a,button)::before{content:'';position:absolute;inset-inline-start:0;top:50%;height:.8em;transform:translateY(-50%);border-inline-start:1px solid currentColor;opacity:.45}
+@media(max-width:600px){body footer.footer.store-footer{font-size:clamp(10px,3.4vw,13px)!important;padding:4px 5px!important;gap:0 4px}body footer.footer.store-footer .store-footer-links>:is(a,button){padding-inline:4px!important}}
+.store-app-header{display:none}
+html.store-app-mode .store-app-header{display:block;background:#c44f7a!important;color:#fff!important;border-bottom:1px solid #0002}
+.store-app-header nav{display:flex!important;align-items:center;flex-wrap:nowrap!important;gap:9px;min-height:56px;padding:5px max(10px,env(safe-area-inset-right)) 5px max(10px,env(safe-area-inset-left));background:transparent!important;color:#fff!important;font:700 .93rem/1.25 system-ui,sans-serif;box-sizing:border-box}
+.store-app-header nav>:is(a,button){display:grid!important;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:1px solid #fff8;border-radius:10px;color:#fff!important;-webkit-text-fill-color:#fff!important;background:#0001!important;text-decoration:none;cursor:pointer}
+.store-app-header nav>:is(a,button):hover{background:#0002!important}.store-app-header nav>:is(a,button):focus-visible{outline:2px solid white;outline-offset:1px}
+.store-app-head-copy{display:flex;align-items:center;flex:1;min-width:0;gap:7px;white-space:nowrap}.store-app-head-copy strong,.store-app-head-copy span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 2px #641832a0}.store-app-head-copy strong{flex:0 1 auto;max-width:67%;font-weight:780}.store-app-head-copy span{border-inline-start:1px solid #fffc;padding-inline-start:7px;font-size:.78rem;font-weight:630}
+body .store-app-menu{box-sizing:border-box;position:fixed;inset:0 auto 0 0;margin:0;width:min(360px,calc(100vw - 28px));height:100%;max-width:none;max-height:100dvh;border:0;border-radius:0 16px 16px 0;padding:0;background:#fffbfd!important;color:#281c24!important;box-shadow:0 15px 40px #39152650;overflow:auto;overscroll-behavior:contain;font:600 .9rem/1.45 system-ui,sans-serif}body .store-app-menu::backdrop{background:#220e1b88}.store-app-menu:not([open]){display:none!important}body:has(.store-app-menu[open]){overflow:hidden}
+.store-app-menu .app-menu-top{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:#fff;border-bottom:1px solid #f0dce6;z-index:1}.app-menu-top>div{min-width:0;overflow-wrap:anywhere}.app-menu-top strong,.app-menu-top small{display:block}.app-menu-top strong{font-size:1.05rem}.app-menu-top small{color:#674759}.app-menu-top button{flex:none;width:44px;height:44px;border:1px solid #ead4df;border-radius:10px;background:#fff3f8;color:#7c2148;font-size:1.4rem;cursor:pointer}
+body .store-app-menu nav{display:block!important;padding:0 12px 16px;background:transparent!important;color:inherit!important}.app-menu-group{padding-block:10px;border-bottom:1px solid #efdee6}.app-menu-group:last-child{border:0}.app-menu-group h2{font-size:.73rem;font-weight:790;letter-spacing:.08em;text-transform:uppercase;color:#74415b;margin:2px 9px 5px}.app-menu-group>:is(a,button){display:flex;align-items:center;gap:11px;width:100%;min-height:44px;box-sizing:border-box;border:0;border-radius:9px;padding:6px 10px;background:transparent!important;color:#3d2633!important;text-align:left;text-decoration:none;font:inherit;cursor:pointer}.store-app-menu:not([data-menu-navigating]) .app-menu-group>a[aria-current=page],.store-app-menu .app-menu-group>a[data-menu-destination]{background:#f6e4ed!important;color:#7b244a!important}.app-menu-group svg{flex:none;color:#9c3a62}.app-menu-group :is(a,button):focus-visible,.app-setup :is(a,button,summary):focus-visible{outline:2px solid #923a5c;outline-offset:2px}.app-cart-count{margin-inline-start:auto;border-radius:40px;background:#f1d6e4;color:#722447;padding:2px 7px}.app-cart-count[hidden]{display:none}
+.app-action-status{color:#664358;margin:8px 4px 0;font-size:.82rem}.app-action-status:empty{display:none}.app-menu-group button:disabled,.app-setup button:disabled{opacity:.6;cursor:wait}
+body.store-app-page{margin:0;background:#fffbfd;color:#2b1b24;font:500 1rem/1.5 system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}.store-app-page .store-footer{margin-top:auto!important}.app-setup{width:min(620px,calc(100% - 28px));margin:18px auto 24px}.app-setup-back{display:inline-block;margin:0 0 12px;color:#923052;text-decoration:none;font-weight:700}.app-setup-card{box-sizing:border-box;padding:clamp(15px,4vw,26px);border:1px solid #eddae4;border-radius:16px;background:#fff;box-shadow:0 4px 15px #50233a08;margin:0 0 12px}.app-setup-icon{border-radius:15px;object-fit:contain;background:#fff3f8}.app-setup-kicker{margin:5px 0 0;font-size:.75rem;letter-spacing:.10em;color:#913557;font-weight:800}.app-setup-card h1{margin:0;font-size:clamp(1.45rem,6vw,2.2rem);overflow-wrap:anywhere}.app-setup-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.app-setup-actions button{min-height:44px;padding:7px 12px;border:1px solid #e5c4d5;border-radius:9px;background:#fff4f9;color:#75234b;font:700 .91rem/1.2 system-ui,sans-serif;cursor:pointer}.app-setup-actions [data-app-install]{background:#913557;color:#fff;border-color:#913557}.app-setup-actions button[hidden]{display:none!important}.app-setup-card summary{cursor:pointer;font-weight:750;color:#75234b}.app-setup-card li{margin-block:6px}
+.store-install-toast [data-install]{flex:none;text-align:center;min-height:44px;max-width:39%;line-height:1.15}
+body:not(.admin-page) :is(.hero .badge,.product .badge,.card .badge,.discount-badge){background:#c44f7a!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#c44f7a!important;text-shadow:0 1px 2px #651b3590}
+/* Orders lookup overlay must not cover the available navigation header. */
+#prev[hidden],#next[hidden],#logout[hidden],#order-lookup-layer[hidden]{display:none!important}
+html.store-app-mode body.order-lookup-open .store-app-header{position:relative!important;z-index:1501!important}
+#order-lookup-layer{position:fixed;inset:0;z-index:1500;display:flex;align-items:center;justify-content:center;background:#21131e8c;padding:86px 14px 16px;box-sizing:border-box;overflow:auto;overscroll-behavior:contain}
+body.order-lookup-open{overflow:hidden}
+.order-lookup-popup{position:relative;box-sizing:border-box;width:min(100%,440px);max-height:100%;overflow:auto;padding:clamp(16px,5vw,25px);border:1px solid #ecd9e4;border-radius:16px;background:#fff;color:#31202b;box-shadow:0 15px 38px #170a1970}
+.order-lookup-popup h1{margin:0 44px 8px 0;font-size:clamp(1.35rem,5vw,1.8rem);color:#3f2336}.order-lookup-popup form{display:grid;gap:8px}.order-lookup-popup input{box-sizing:border-box;width:100%;min-height:44px;border:1px solid #dbc6d3;border-radius:9px;padding:8px 10px}.order-lookup-popup button{min-height:44px;justify-self:start}.order-lookup-popup [data-lookup-close]{position:absolute;inset:8px 8px auto auto;width:44px;border:1px solid #ebd7e1;border-radius:9px;background:#fff3f8;color:#7c2148;font-size:1.4rem;cursor:pointer}.order-lookup-popup [role=status]{margin:0;color:#842b50}.order-lookup-popup [role=status]:empty{display:none}
+/* Keep the footer at the viewport bottom on a short/empty My Orders page. */
+body:has(> main #view):has(> #order-lookup-layer){min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body:has(> main #view):has(> #order-lookup-layer)>main{flex:1 0 auto;width:100%;box-sizing:border-box}
+body:has(> main #view):has(> #order-lookup-layer)>footer.store-footer{flex-shrink:0;margin-top:auto}
+#order-lookup-layer{background:#21131e45;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding-top:clamp(56px,13vh,112px)}
+.orders-lookup-entry{max-width:440px;margin:clamp(24px,8vh,70px) auto;padding:18px;color:inherit}.orders-lookup-entry h1{margin-top:0}
+
+/* Match the Home footer strip without loading the Home layout on Contact Us. */
+body.contact-page footer.store-footer{border-top:4px solid #ff9900}
+.store-admin-dialog #store-admin-title:focus{outline:none}
+
+/* Order lookup uses the same design even on pages without the storefront bundle. */
+#order-lookup-layer .order-lookup-popup{font:500 1rem/1.5 system-ui,sans-serif}
+#order-lookup-layer .order-lookup-popup h1{font:750 clamp(1.35rem,5vw,1.8rem)/1.2 system-ui,sans-serif;letter-spacing:normal}
+#order-lookup-layer .order-lookup-popup>p{margin:0 0 14px;font:inherit;color:inherit}
+#order-lookup-layer .order-lookup-popup input{font:inherit;background:#fff;color:#31202b}
+#order-lookup-layer .order-lookup-popup button[type=submit]{appearance:none;justify-self:start;min-height:44px;margin:0;padding:8px 16px;border:0;border-radius:9px;background:#c44f7a!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:750 .92rem/1.3 system-ui,sans-serif;cursor:pointer}
+#order-lookup-layer .order-lookup-popup button[type=submit]:hover{background:#a83764!important}
+#order-lookup-layer .order-lookup-popup button[type=submit]:disabled{opacity:.65;cursor:wait}
+#order-lookup-layer .order-lookup-popup :is(button,input):focus-visible{outline:2px solid #953b60;outline-offset:2px}
+/* The web header belongs behind the overlay; keep only the installed app bar above it. */
+body.order-lookup-open>header,body.order-lookup-open>main,body.order-lookup-open>footer{pointer-events:none!important}
+body.order-lookup-open>header.nav{z-index:1499!important}
+html.store-app-mode body.order-lookup-open .store-app-header{pointer-events:auto}
+.iphone-app-install[hidden],.iphone-app-update[hidden]{display:none!important}.iphone-app-install{margin-top:14px;padding-top:14px;border-top:1px solid #ecdce4}.iphone-app-install h2{margin:0 0 6px;font-size:1.2rem;color:#572139}.iphone-app-install ol{padding-left:22px}.iphone-app-install li{margin:10px 0}.iphone-app-helper{padding:9px 11px;border-radius:10px;background:#fff3f8;color:#5a3045}.iphone-app-install button,.iphone-app-update button{min-height:44px;padding:8px 13px;border:1px solid #dcb9ca;border-radius:9px;background:#fff4f9;color:#75234b;font:750 .9rem/1.2 system-ui,sans-serif;cursor:pointer}.iphone-app-update{margin-top:10px}
+
+.store-brand-icon{position:relative;display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border-radius:8px;overflow:hidden;background:#f7e5ed;color:#723653;font:700 15px system-ui}
+.store-brand-icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff0}
+.store-app-menu .app-menu-top>div{flex:1}
+.store-brand-icon img[hidden]{display:none!important}
+.store-browser-brand{margin-block:0 10px}html.store-app-mode .store-browser-brand{display:none}

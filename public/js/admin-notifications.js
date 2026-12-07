@@ -1,0 +1,34 @@
+(()=>{'use strict';
+const root=document.querySelector('#notifications');if(!root)return;
+const $=s=>root.querySelector(s),form=$('#pushCampaignForm'),status=$('#pushAdminStatus'),history=$('#pushCampaignHistory'),panel=$('#pushHistoryPanel');
+let editing=null,sending=false,loadId=0,configured=false,saved=false,saving=false,dirty=false;
+const toggle=$('#pushEnabled'),save=$('#pushSaveSettings'),settingStatus=$('#pushSettingsStatus');
+const say=(message,error=false)=>{status.textContent=message;status.dataset.kind=error?'error':'info';};
+const safeReason=x=>String(x||'unknown').replaceAll('_',' ');
+async function api(path,method='GET',data){const r=await fetch('/admin/notifications/'+path,{method,cache:'no-store',...(data?{headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})});const d=await r.json();if(!r.ok)throw Error(d.message||'Notification request failed');return d;}
+function values(){const d=Object.fromEntries(new FormData(form));if(d.scheduledAt)d.scheduledAt=new Date(d.scheduledAt).toISOString();else delete d.scheduledAt;return d;}
+function reset(){editing=null;form.reset();$('#pushFormTitle').textContent='New notification';$('#pushSubmit').textContent='Schedule / Send';$('#pushCancelEdit').hidden=true;$('#pushPreviewCard').hidden=true;}
+function localDate(value){const d=new Date(value);if(!Number.isFinite(+d))return '';return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16);}
+function edit(c){editing=c._id;for(const k of ['title','message','type','destination'])form.elements[k].value=c[k];form.elements.scheduledAt.value=localDate(c.scheduledAt);$('#pushFormTitle').textContent='Edit scheduled notification';$('#pushSubmit').textContent='Save changes';$('#pushCancelEdit').hidden=false;$('#pushPreviewCard').hidden=true;say('Only saved, unsent campaigns can be edited.');form.elements.title.focus();}
+async function overview(){const d=await api('overview');$('#pushSubscriberCount').textContent=d.subscribers;$('#pushCampaignCount').textContent=d.campaignCount;const badge=$('#pushConfigState');saved=d.enabledByAdmin===true;if(!dirty&&!saving)toggle.checked=saved;badge.textContent=!d.configured?'Setup: '+safeReason(d.reason):saved?'Notifications enabled':'Notifications off';badge.dataset.ready=String(d.enabled);configured=d.enabled&&!dirty;toggle.disabled=saving;save.disabled=saving||!dirty;$('#pushSubmit').disabled=sending||!configured;$('#pushTest').disabled=sending||!configured;}
+toggle.onchange=()=>{dirty=toggle.checked!==saved;save.disabled=!dirty;$('#pushSubmit').disabled=true;$('#pushTest').disabled=true;settingStatus.textContent=dirty?'Unsaved change. Click Save to apply.':'';if(!dirty)void overview().catch(e=>say(e.message,true));};
+$('#pushSettingsForm').onsubmit=async e=>{e.preventDefault();if(!dirty||saving)return;saving=true;toggle.disabled=save.disabled=true;try{const result=await api('settings','PUT',{enabled:toggle.checked});saved=result.enabledByAdmin===true;dirty=false;settingStatus.textContent=saved?'Saved: notifications enabled.':'Saved: notifications off.';}catch(e){settingStatus.textContent=e.message;}finally{saving=false;toggle.disabled=false;save.disabled=!dirty;try{await overview();}catch(e){say(e.message,true);}}};
+const el=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
+async function list(){if(!panel.open)return;const id=++loadId;try{const d=await api('history');if(!panel.open||id!==loadId)return;history.replaceChildren();if(!d.campaigns.length)history.append(el('p','No notifications yet.'));
+ for(const c of d.campaigns){const row=el('article'),copy=el('div'),actions=el('div');row.className='push-history-row';actions.className='push-row-actions';
+ const r=c.results||{},reason=Object.entries(r.reasons||{}).map(([k,v])=>`${safeReason(k)} (${v})`).join(', ');
+ copy.append(el('strong',c.title),el('small',`${c.status} · ${new Date(c.scheduledAt).toLocaleString()} · ${r.attempted||0} attempted · ${r.accepted||0} accepted · ${r.failed||0} failed`));if(reason)copy.append(el('small',reason));
+ function action(text,fn){const b=el('button',text);b.type='button';b.className='pill'+(text==='Delete'?' push-delete':'');b.onclick=async()=>{b.disabled=true;try{await fn();}catch(e){say(e.message,true);}finally{b.disabled=false;}};actions.append(b);}
+ const path='campaigns/'+encodeURIComponent(c._id);
+ if(c.status==='scheduled'){action('Edit',()=>edit(c));action('Cancel send',async()=>{if(!confirm('Cancel this scheduled send?'))return;await api(path+'/cancel','POST');if(editing===c._id)reset();say('Scheduled send cancelled.');await refresh();});}
+ if(c.status!=='processing')action('Delete',async()=>{if(!confirm('Delete this notification record? Already delivered messages cannot be recalled.'))return;await api(path,'DELETE');if(editing===c._id)reset();say('Notification deleted.');await refresh();});
+ row.append(copy,actions);history.append(row);
+ }}catch(e){if(panel.open&&id===loadId)history.replaceChildren(el('p',e.message));}}
+async function refresh(){try{await Promise.all([overview(),list()]);}catch(e){say(e.message,true);}}
+panel.addEventListener('toggle',()=>{if(panel.open)void list();else ++loadId;});
+$('#pushCancelEdit').onclick=()=>{reset();say('Edit cancelled.');};
+form.onsubmit=async e=>{e.preventDefault();if(sending||!configured||dirty)return;const id=editing;if(!id&&!confirm('Send or schedule this notification only for this site?'))return;sending=true;$('#pushSubmit').disabled=true;try{await api(id?'campaigns/'+encodeURIComponent(id):'campaigns',id?'PATCH':'POST',values());reset();say(id?'Scheduled notification updated.':'Campaign queued for this site.');await refresh();}catch(e){say(e.message,true);}finally{sending=false;$('#pushSubmit').disabled=!configured;$('#pushTest').disabled=!configured;}};
+$('#pushPreview').onclick=()=>{if(!form.reportValidity())return;const p=$('#pushPreviewCard'),v=values();p.querySelector('strong').textContent=v.title;p.querySelector('p').textContent=v.message;p.querySelector('span').textContent=v.destination;p.hidden=false;};
+$('#pushTest').onclick=async()=>{if(!configured||dirty||!form.reportValidity())return;const btn=$('#pushTest');btn.disabled=true;try{const reg=await navigator.serviceWorker.getRegistration('/'),sub=await reg?.pushManager.getSubscription();if(!sub||Notification.permission!=='granted')throw Error('Use a browser or installed app that enabled notifications for this site.');const d=await api('test','POST',{...values(),subscription:sub.toJSON()});say(d.ok?'Test accepted by the push service. Check this device.':'Test failed: '+safeReason(d.reason),!d.ok);}catch(e){say(e.message,true);}finally{btn.disabled=!configured;}};
+const nav=document.querySelector('#adminTabs [data-tab="notifications"]')||document.querySelector('[data-tab="notifications"]');nav?.addEventListener('click',()=>void refresh());
+})();

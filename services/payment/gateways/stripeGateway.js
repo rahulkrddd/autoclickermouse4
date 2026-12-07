@@ -1,0 +1,11 @@
+'use strict';
+const crypto=require('crypto'),{request,same,verified}=require('./http');
+class StripeGateway{
+ constructor(env){this.env=env}
+ async call(path,method='GET',body,key){return request('https://api.stripe.com/v1'+path,{method,headers:{Authorization:'Bearer '+this.env.STRIPE_SECRET_KEY,...(body?{'Content-Type':'application/x-www-form-urlencoded'}:{}),...(key?{'Idempotency-Key':key}:{})},...(body?{body:new URLSearchParams(body).toString()}:{})})}
+ async create(p,urls){const account=await this.call('/account');if(account.country!==p.merchantCountry)throw Error('Stripe merchant account country mismatch');const d=await this.call('/checkout/sessions','POST',{mode:'payment',success_url:urls.success,cancel_url:urls.cancel,client_reference_id:p.internalOrderId,'metadata[siteId]':p.siteId,'metadata[internalOrderId]':p.internalOrderId,'payment_intent_data[metadata][siteId]':p.siteId,'payment_intent_data[metadata][internalOrderId]':p.internalOrderId,'line_items[0][quantity]':'1','line_items[0][price_data][currency]':p.currency.toLowerCase(),'line_items[0][price_data][unit_amount]':String(p.amountMinor),'line_items[0][price_data][product_data][name]':'Order '+p.internalOrderId},p.internalOrderId);return{gatewayOrderId:d.id,redirectUrl:d.url}}
+ async verify(p){const d=await this.call('/checkout/sessions/'+encodeURIComponent(p.gatewayOrderId));if(d.id!==p.gatewayOrderId||d.client_reference_id!==p.internalOrderId||d.metadata?.siteId!==p.siteId)throw Error('Stripe payment reference mismatch');return verified(p,{paid:d.payment_status==='paid',currency:String(d.currency).toUpperCase(),amountMinor:d.amount_total,paymentId:typeof d.payment_intent==='string'?d.payment_intent:d.payment_intent?.id})}
+ async verifyWebhook(headers,raw){const sig=String(headers['stripe-signature']||''),t=sig.split(',').find(x=>x.startsWith('t='))?.slice(2);if(!/^\d+$/.test(t||'')||Math.abs(Date.now()/1000-Number(t))>300)return false;const expected=crypto.createHmac('sha256',this.env.STRIPE_WEBHOOK_SECRET).update(t+'.').update(raw).digest('hex');return sig.split(',').filter(x=>x.startsWith('v1=')).some(x=>same(x.slice(3),expected))}
+ async refund(p,key){return this.call('/refunds','POST',{payment_intent:p.paymentId,amount:String(p.amountMinor)},key)}
+}
+module.exports=StripeGateway;
