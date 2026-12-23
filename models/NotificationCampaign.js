@@ -1,0 +1,4 @@
+'use strict';
+const mongoose=require('mongoose');
+const schema=new mongoose.Schema({siteId:{type:String,required:true,index:true},title:{type:String,required:true},message:{type:String,required:true},type:{type:String,enum:['offer','announcement','product'],default:'announcement'},destination:{type:String,required:true},scheduledAt:{type:Date,required:true},expiresAt:Date,status:{type:String,enum:['scheduled','processing','completed','cancelled','failed'],default:'scheduled'},audience:{type:String,enum:['offers'],default:'offers'},actor:String,processedAt:Date,results:{attempted:Number,accepted:Number,failed:Number,reasons:{type:Map,of:Number}},lockedAt:Date},{timestamps:true,collection:'notification_campaigns'});
+schema.index({siteId:1,status:1,scheduledAt:1});module.exports=mongoose.model('NotificationCampaign',schema);

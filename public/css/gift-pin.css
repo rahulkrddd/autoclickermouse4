@@ -1,0 +1,29 @@
+/* Gift PIN features: scoped to My Orders; existing storefront styles remain unchanged. */
+.gc-pin-dialog{box-sizing:border-box;width:min(440px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;border:1px solid #eadce5;border-radius:18px;background:#fff;color:#291b29;padding:clamp(16px,4vw,28px);box-shadow:0 20px 60px #28152935;font:15px/1.5 system-ui,sans-serif}
+.gc-pin-dialog::backdrop{background:#25132499}
+.gc-pin-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gc-pin-top h2{font-size:clamp(20px,4vw,25px);line-height:1.2;margin:0}
+.gc-pin-top button{border:1px solid #eadce5;border-radius:10px;background:#fcf7fa;font-size:24px;min-width:44px;min-height:44px;cursor:pointer}
+.gc-pin-dialog p{margin:14px 0;color:#6d606b}
+.gc-pin-digits{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,1.5vw,10px);margin:22px 0}
+.gc-pin-digits input{box-sizing:border-box;min-width:0;width:100%;height:52px;text-align:center;font-size:23px;border:1px solid #cfb8c5;border-radius:9px;background:#fff;color:#291b29}
+.gc-pin-dialog :focus-visible,.gc-pin-list :focus-visible{outline:3px solid #8d4bba;outline-offset:2px}
+.gc-pin-primary{width:100%;min-height:48px;border:0;border-radius:10px;background:#be4d7b;color:#fff;font-weight:700;cursor:pointer}
+.gc-pin-primary:hover{background:#a83b68}
+.gc-pin-dialog small{display:block;margin:12px 0;color:#6d606b}
+.gc-pin-dialog label{display:block;margin:16px 0;font-weight:650}
+.gc-pin-dialog label input{display:block;box-sizing:border-box;width:100%;min-height:44px;margin-top:6px;border:1px solid #cfb8c5;border-radius:9px;padding:10px;font-size:18px}
+.gc-pin-message{min-height:22px;color:#a12b50!important;font-weight:600}
+.gc-pin-list{max-width:1200px;margin:0 auto;padding:clamp(16px,3vw,32px);background:#fff;border:1px solid #eadce5;border-radius:18px}
+.gc-pin-list h2{font-size:clamp(23px,3vw,32px);margin:0 0 10px}
+.gc-pin-item{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:18px 0;border-bottom:1px solid #eadce5}
+.gc-pin-item>div{flex:1 1 240px;min-width:0}
+.gc-pin-item button,.gc-pin-group button{min-height:44px;border:1px solid #be4d7b;border-radius:10px;background:#fff;color:#74294c;padding:8px 15px;font-weight:650;cursor:pointer}
+.gc-pin-group{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px;padding:16px;border:1px solid #eadce5;border-radius:12px;background:#fcf7fa}
+.gc-pin-group code{font-size:18px;font-weight:700;letter-spacing:2px}
+#gc-my-cards-tab{min-height:44px}
+@media(max-width:600px){.gc-pin-dialog{padding:16px}.gc-pin-digits input{height:46px;font-size:20px}.gc-pin-item button{flex:1 1 140px}.gc-pin-list{padding:16px}.gc-pin-group{align-items:stretch}.gc-pin-group button{flex:1 1 120px}}
+@media(max-width:360px){.gc-pin-digits{gap:4px}.gc-pin-digits input{height:42px;font-size:18px}}
+@media(prefers-reduced-motion:reduce){.gc-pin-dialog *{animation:none!important;transition:none!important}}
+
+.gc-pin-toggle{display:block;margin:-6px 0 16px auto;border:0;background:transparent;color:#74294c;text-decoration:underline;min-height:40px;cursor:pointer}

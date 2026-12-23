@@ -1,0 +1,56 @@
+/* All overrides are scoped to catalog cards, editor, or media dialogs. */
+#productList .admin-product-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;min-width:0}
+#productList .admin-product-actions>button{display:grid;place-items:center;min-height:44px;width:100%;min-width:0;max-width:none;padding:6px 2px;white-space:nowrap;line-height:1;font-size:clamp(.72rem,2.1vw,.84rem);box-sizing:border-box}
+#productList .admin-product-actions>button[onclick^="mediaForm"]{color:#17487b;background:#eaf4ff;border-color:#bdd9f6}
+@media(max-width:370px){#productList .admin-product-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#modal:is(:has(.cm-manager),:has(.catalog-product-editor)) .admin-panel{width:min(960px,100%);max-width:960px}
+#modalBody:has(.cm-manager),#modalBody:has(.catalog-product-editor){display:block;min-width:0}
+#modal .cm-manager,#modal .catalog-product-editor,#modal .cm-delete{--cm-line:#d8e2ee;--cm-ink:#172a42;--cm-muted:#42566e;--cm-blue:#164e80;min-width:0;width:100%;color:var(--cm-ink);box-sizing:border-box}
+#modal :is(.cm-manager,.cm-workspace,.catalog-product-editor) [hidden]{display:none!important}
+#modal .cm-manager>label{display:grid;gap:6px;max-width:28rem;font-weight:700;margin-bottom:16px}
+#modal .cm-workspace{display:block;width:100%;box-sizing:border-box;background:#f7faff;border:1px solid var(--cm-line);border-radius:16px;padding:clamp(12px,3vw,20px);margin:14px 0}
+#modal .cm-workspace header{display:grid;gap:6px;margin-bottom:14px}
+#modal .cm-workspace :is(h3,h4,p){margin:0}
+#modal .cm-workspace header p,#modal .cm-workspace small,#modal .cm-manager>p{color:var(--cm-muted);font-size:.875rem;line-height:1.45}
+#modal .cm-heading{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:16px 0 8px}
+#modal .cm-heading h4 span{border-radius:50px;background:#dcecff;color:#14446a;padding:3px 7px;font-size:.75rem;white-space:nowrap}
+#modal .cm-item{box-sizing:border-box;display:grid;grid-template-columns:minmax(90px,130px) minmax(0,1fr);align-items:start;gap:14px;padding:12px;margin:9px 0;border:1px solid var(--cm-line);border-radius:12px;background:#fff;min-width:0}
+#modal .cm-fields{display:grid;gap:7px;min-width:0}
+#modal .cm-fields label{display:grid;gap:4px;font-size:.875rem;font-weight:650;min-width:0}
+#modal .cm-preview{aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border-radius:8px;background:#edf3fa;color:var(--cm-muted);font-size:.8rem}
+#modal .cm-preview img{display:block;width:100%;height:100%;object-fit:contain;min-width:0}
+#modal :is(.cm-workspace input:not([type=checkbox]),.cm-workspace textarea,.cm-manager select,.catalog-spec-row input){box-sizing:border-box;min-width:0;width:100%;max-width:100%;min-height:44px;border:1px solid #c7d6e7;border-radius:8px;background:#fff;color:var(--cm-ink);padding:8px 10px}
+#modal .cm-workspace input[type=file]{border-style:dashed;background:#f5faff}
+#modal .cm-workspace input[type=file]::file-selector-button{border:0;border-radius:6px;background:#dfeeff;color:#154674;font-weight:700;padding:6px;margin-right:8px}
+#modal .cm-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#modal button[data-cm]{border:1px solid #afc8e3;border-radius:8px;background:#eaf4ff;color:var(--cm-blue);padding:8px 11px;min-height:44px;font-weight:750;width:auto;cursor:pointer;justify-self:start}
+#modal button[data-cm$="remove"]{background:#fff5f5;border-color:#edc0c6;color:#872c39}
+#modal .cm-status:not(:empty){margin-top:9px;padding:8px;border-radius:8px;background:#e7f2ff;color:#152f50;overflow-wrap:anywhere}
+#modal .cm-inherited{display:flex;flex-wrap:wrap;gap:10px}
+#modal .cm-inherited img{width:75px;height:75px;object-fit:contain;border:1px solid var(--cm-line);border-radius:9px;background:#fff}
+#modal .cm-batch{font-size:.8rem;min-width:0;max-width:100%}
+#modal .catalog-intro{padding:14px;background:#e7f1ff;border-radius:12px;border:1px solid var(--cm-line);color:#163d67}
+#modal .catalog-spec-row{display:flex;align-items:center;gap:8px;margin:8px 0}
+#modal .catalog-save{position:sticky;bottom:0;padding:10px;background:#f6faff;border-top:1px solid var(--cm-line);display:flex;justify-content:flex-end;z-index:2}
+#modal .catalog-product-editor .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#modal .catalog-product-editor .product-editor-tab{flex:0 0 auto}
+#modal :is(.cm-workspace,.cm-manager,.catalog-product-editor,.cm-delete) :is(button,input,select):focus-visible{outline:2px solid #195fa4;outline-offset:2px}
+@media(max-width:560px){#modal .cm-item{grid-template-columns:minmax(0,1fr);gap:8px}#modal .cm-preview{width:112px;max-width:100%;aspect-ratio:1}#modal .catalog-product-editor .form-grid{grid-template-columns:minmax(0,1fr)}#modal .catalog-spec-row{display:grid;grid-template-columns:minmax(0,1fr)}#modal .catalog-save button{width:100%}#modal .cm-delete .cm-actions{align-items:stretch;flex-direction:column}}
+/* Override the legacy compact-card rules which also use !important. */
+body:has(#stats) #products #productList .admin-product-actions{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+body:has(#stats) #products #productList .admin-product-actions>.admin-product-action{min-height:44px!important;font-size:clamp(.68rem,2vw,.82rem)!important;padding:6px 2px!important}
+@media(max-width:370px){body:has(#stats) #products #productList .admin-product-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+#modal .catalog-product-editor #productFormMessage:not([hidden]){padding:9px 12px;border:1px solid #e8bec3;background:#fff2f3;color:#7e2030;border-radius:9px}
+
+#modal .cm-preview{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+#modal .cm-preview button[data-cm="image-open"]{display:block;width:100%;height:100%;min-width:0;min-height:0;padding:0;border:0;border-radius:inherit;background:transparent;cursor:zoom-in}
+#modal .cm-disclosure-row{display:flex;align-items:center;gap:6px;min-width:0}
+#modal .cm-disclosure-row>button{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;min-height:44px;padding:5px clamp(5px,1.8vw,10px);font-size:clamp(.75rem,2.4vw,.875rem);background:#fff}
+#modal .cm-disclosure-row>button::before{content:'+'}#modal .cm-disclosure-row>button[aria-expanded=true]::before{content:'−'}
+#modal .cm-disclosure-row>button[aria-expanded=true]{background:#eaf4ff}
+#modal .cm-lightbox{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:16px;border:0;background:#111b;color:#fff;overflow:hidden}
+#modal .cm-lightbox[open]{display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+#modal .cm-lightbox::backdrop{background:#09101dea}
+#modal .cm-lightbox>img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#modal .cm-lightbox>button.cm-lightbox-close{position:absolute;box-sizing:border-box;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:1px solid #ffffff85;border-radius:50%;background:#172439;color:#fff;box-shadow:0 3px 15px #0006;cursor:pointer}
+#modal .cm-lightbox-close>svg{width:22px;height:22px}#modal .cm-lightbox-close:hover{background:#30445e}#modal .cm-lightbox-close:focus-visible{outline:2px solid #fff;outline-offset:3px}

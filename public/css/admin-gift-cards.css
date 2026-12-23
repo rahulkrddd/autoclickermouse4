@@ -1,0 +1,66 @@
+#giftcards{--gc-ink:#2b2029;--gc-dim:#675461;--gc-line:#eadce4;--gc-tint:#fcf2f7;--gc-accent:#943253;color:var(--gc-ink)}
+#giftcards .gc-admin-hero,#giftcards .gc-admin-card{border:1px solid var(--gc-line);border-radius:16px;padding:clamp(14px,2.4vw,24px);min-width:0;box-shadow:0 3px 12px #36182c07}
+#giftcards .gc-admin-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(120deg,#fff5f9,#fff);margin-bottom:16px}
+#giftcards .gc-admin-hero h2{margin:2px 0 5px;font-size:clamp(1.55rem,4vw,2.05rem)}#giftcards .gc-admin-kicker{font-size:.72rem;letter-spacing:.13em;font-weight:800;color:var(--gc-accent)}
+#giftcards p{margin:0;color:var(--gc-dim)}#giftcards .gc-admin-badge{border-radius:999px;padding:6px 12px;background:#f4e3ec;color:#6b2546;font-weight:700;font-size:.8rem}#giftcards .gc-admin-badge[data-on=true]{background:#e8f4ec;color:#245a39}
+#giftcards .gc-admin-form{display:grid;gap:14px}#giftcards .gc-admin-card{background:#fff}#giftcards .gc-admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}#giftcards h3{margin:0 0 4px;font-size:1.04rem}
+#giftcards .gc-admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:12px;margin-top:14px}#giftcards .gc-admin-grid label,#giftcards .gc-admin-head label{font-weight:650;font-size:.86rem}#giftcards .gc-admin-grid input,#giftcards select{display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid #cdb9c6;border-radius:9px;min-height:42px;background:#fff;color:var(--gc-ink);box-sizing:border-box}#giftcards .gc-admin-input-row{display:flex;align-items:end;gap:6px}#giftcards .gc-admin-input-row label{flex:1;min-width:0}#giftcards .gc-admin-input-row button{min-height:42px}
+#giftcards .gc-admin-switch{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 12px;border:1px solid var(--gc-line);border-radius:10px;background:var(--gc-tint)}#giftcards .gc-admin-switch input{width:20px;height:20px;accent-color:var(--gc-accent);margin:0}
+#giftcards .gc-admin-save,#giftcards .gc-admin-pages{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap}#giftcards .gc-admin-save p{margin-right:auto}#giftcards .gc-admin-issued{margin-top:16px}#giftcards .gc-admin-table{overflow:auto;margin:14px 0;border:1px solid var(--gc-line);border-radius:10px}#giftcards table{width:100%;min-width:600px;border-collapse:collapse}#giftcards th,#giftcards td{padding:10px;text-align:left;border-bottom:1px solid var(--gc-line)}#giftcards th{background:var(--gc-tint);color:var(--gc-ink)}#giftcards tbody tr:last-child td{border-bottom:0}#giftcards :focus-visible{outline:2px solid var(--gc-accent);outline-offset:3px}
+.gc-admin-edit{width:min(440px,calc(100% - 24px));max-height:90vh;overflow:auto;border:1px solid #e8dce4;border-radius:16px;padding:20px;color:#2d2030}.gc-admin-edit::backdrop{background:#21152288}.gc-admin-edit header{display:flex;align-items:center;justify-content:space-between;gap:12px}.gc-admin-edit h2{margin:0}.gc-admin-edit label{display:grid;gap:6px}.gc-admin-edit select{width:100%;padding:9px;border:1px solid #d5c6cf;border-radius:8px}.gc-admin-edit [data-message]:empty{display:none}
+
+.gc-admin-pin-dialog{width:min(480px,calc(100vw - 24px));box-sizing:border-box}.gc-admin-pin-dialog h2{font-size:clamp(21px,4vw,26px);margin:0 0 14px}.gc-admin-pin-dialog p{margin:12px 0;line-height:1.5}.gc-admin-pin-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.gc-admin-pin-actions button{min-height:44px;flex:1 1 140px}.gc-admin-pin-result{display:block;padding:14px;border:1px solid #e4cbd9;border-radius:10px;background:#fcf2f7;color:#49263e;font-size:20px;font-weight:750;letter-spacing:1px}.gc-admin-pin-result[hidden]{display:none}.gc-admin-pin-actions [hidden]{display:none}
+/* Gift Cards internal tabs and compact settings refresh */
+#giftcards .gc-panel[hidden]{display:none!important}
+#giftcards .gc-subtabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+#giftcards .gc-subtabs button{background:#fff;border:1px solid var(--gc-line);color:var(--gc-ink);border-radius:10px;padding:10px 20px;min-height:44px;font-weight:650;cursor:pointer}
+#giftcards .gc-subtabs button.is-active{background:#bd4475;color:#fff;border-color:#bd4475}
+#giftcards .gc-admin-badge{display:inline-flex;vertical-align:middle;font-size:.75rem;letter-spacing:0}
+#giftcards .gc-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+#giftcards .gc-metric{border:1px solid var(--gc-line);border-radius:12px;padding:18px;min-width:0;background:#fff}
+#giftcards .gc-metric span{display:block;color:var(--gc-dim);font-size:.85rem;margin-bottom:10px}
+#giftcards .gc-metric strong{font-size:clamp(1.2rem,2.4vw,1.7rem);overflow-wrap:anywhere}
+#giftcards .gc-recent-row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:center;padding:9px;border-bottom:1px solid var(--gc-line)}
+#giftcards #giftAdminRecent{margin:14px 0}#giftcards .gc-admin-toolbar{margin:12px 0}
+#giftcards .gc-admin-toolbar input{padding:10px 12px;min-height:44px;width:min(100%,360px);border:1px solid var(--gc-line);border-radius:9px}
+#giftcards .gc-page-numbers{display:flex;gap:5px;flex-wrap:wrap}#giftcards .gc-admin-pages label{display:flex;align-items:center;gap:7px}#giftcards .gc-admin-pages select{width:auto;margin:0;min-width:70px}
+#giftcards .gc-row-actions,#giftcards .gc-row-actions[hidden]{display:inline-flex;gap:5px}#giftcards .gc-mobile-menu{display:none}
+#giftcards .gc-admin-issued{margin-top:0}
+/* Settings: dense, consistent control surfaces without modifying form semantics */
+#giftcards [data-gc-panel="settings"] .gc-admin-form{display:grid;gap:12px}
+#giftcards [data-gc-panel="settings"] .gc-admin-card{padding:18px 20px;border-radius:13px}
+#giftcards [data-gc-panel="settings"] .gc-admin-head{gap:12px;align-items:center}
+#giftcards [data-gc-panel="settings"] .gc-admin-head h3{font-size:1rem;margin-bottom:4px}
+#giftcards [data-gc-panel="settings"] .gc-admin-head p{font-size:.84rem;line-height:1.4}
+#giftcards [data-gc-panel="settings"] #giftAdminPaymentDetails{margin:8px 0 0;padding-left:18px;font-size:.84rem}
+#giftcards [data-gc-panel="settings"] #giftAdminPresets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin-top:14px}
+#giftcards [data-gc-panel="settings"] .gc-admin-input-row{display:flex;align-items:end;gap:6px;min-width:0}
+#giftcards [data-gc-panel="settings"] .gc-admin-input-row label{min-width:0;flex:1;font-size:.79rem}
+#giftcards [data-gc-panel="settings"] .gc-admin-input-row input{margin-top:5px;min-height:42px;width:100%}
+#giftcards [data-gc-panel="settings"] .gc-admin-input-row button{flex:0 0 42px;width:42px;min-width:42px;min-height:42px;padding:0;font-size:1.25rem;line-height:1;border-radius:9px}
+#giftcards [data-gc-panel="settings"] .gc-admin-input-row button:disabled{opacity:.35;cursor:not-allowed}
+#giftcards [data-gc-panel="settings"] .gc-admin-card>.gc-admin-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+#giftcards [data-gc-panel="settings"] .gc-admin-save{padding-top:2px;position:relative}
+#giftcards [data-gc-panel="settings"] .gc-admin-save button{min-height:44px}
+@media(max-width:640px){
+ #giftcards .gc-subtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#giftcards .gc-subtabs button{padding:9px 3px;font-size:.8rem}
+ #giftcards .gc-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#giftcards .gc-metric{padding:12px}#giftcards .gc-metric strong{font-size:1.12rem}
+ #giftcards .gc-recent-row{grid-template-columns:1fr 1fr auto;font-size:.8rem}#giftcards .gc-recent-row button{grid-column:1/-1}
+ #giftcards .gc-admin-table{overflow:visible}#giftcards table{width:100%;min-width:0;table-layout:fixed;font-size:.75rem}
+ #giftcards th,#giftcards td{padding:9px 3px;overflow-wrap:anywhere}
+ #giftcards th:nth-child(3),#giftcards td:nth-child(3),#giftcards th:nth-child(5),#giftcards td:nth-child(5),#giftcards th:nth-child(6),#giftcards td:nth-child(6){display:none}
+ #giftcards th:nth-child(1),#giftcards td:nth-child(1){width:22%}#giftcards th:nth-child(2),#giftcards td:nth-child(2){width:20%}#giftcards th:nth-child(4),#giftcards td:nth-child(4){width:22%}#giftcards th:nth-child(7),#giftcards td:nth-child(7){width:21%}#giftcards th:nth-child(8),#giftcards td:nth-child(8){width:15%}
+ #giftcards .gc-issued-row{position:relative}#giftcards .gc-mobile-menu{display:inline-block;min-width:32px;min-height:36px;border:1px solid var(--gc-line);border-radius:7px;background:#fff;font-size:1.2rem}
+ #giftcards .gc-row-actions[hidden]{display:none}#giftcards .gc-row-actions:not([hidden]){display:flex;position:absolute;right:10px;z-index:5;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--gc-line);border-radius:9px;padding:8px;box-shadow:0 8px 20px #0002}
+ #giftcards .gc-admin-pages{justify-content:space-between}#giftcards .gc-page-numbers{order:3;width:100%;justify-content:center}
+ #giftcards [data-gc-panel="settings"] .gc-admin-card{padding:13px}
+ #giftcards [data-gc-panel="settings"] .gc-admin-head{align-items:flex-start}
+ #giftcards [data-gc-panel="settings"] #giftAdminPresets{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px}
+ #giftcards [data-gc-panel="settings"] .gc-admin-input-row{gap:4px}
+ #giftcards [data-gc-panel="settings"] .gc-admin-input-row label{font-size:.72rem}
+ #giftcards [data-gc-panel="settings"] .gc-admin-input-row button{flex-basis:34px;width:34px;min-width:34px;min-height:42px}
+ #giftcards [data-gc-panel="settings"] .gc-admin-card>.gc-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #giftcards [data-gc-panel="settings"] .gc-admin-card>.gc-admin-grid label:last-child{grid-column:1/-1}
+ #giftcards [data-gc-panel="settings"] .gc-admin-save{display:grid;gap:8px}#giftcards [data-gc-panel="settings"] .gc-admin-save button{width:100%;min-height:48px}
+}
+@media(max-width:350px){#giftcards [data-gc-panel="settings"] #giftAdminPresets{grid-template-columns:1fr}#giftcards th,#giftcards td{font-size:.7rem}}

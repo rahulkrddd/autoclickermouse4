@@ -1,0 +1,4 @@
+(()=>{'use strict';
+const labels={stripe:'Stripe',paypal:'PayPal',square:'Square',cashfree:'Cashfree',razorpay:'Razorpay',cod:'Cash on Delivery'};
+window.StoreGatewayChoice={labels,markup(gateways,preferred){const recommended=gateways.includes(preferred)?preferred:gateways[0];return `<section id="gatewayChoice" class="gateway-choice" aria-labelledby="gatewayChoiceTitle"><div class="gateway-choice-head"><button type="button" class="gateway-back">Back</button><h2 id="gatewayChoiceTitle">Choose payment option</h2></div><div class="gateway-choice-list">${gateways.filter(n=>Object.hasOwn(labels,n)).map(n=>`<button type="button" class="gateway-choice-button ${n===recommended?'recommended':''}" data-gateway="${n}"><span><b>${labels[n]}</b>${n===recommended?'<small>Recommended</small>':''}</span><strong>Continue</strong></button>`).join('')}</div></section>`;}};
+})();

@@ -1,0 +1,13 @@
+'use strict';
+const M=require('./commerce/integerMoney');
+function money(n,currency='INR'){return M.major(M.minor(n,currency),currency)}
+function calculate(lines,discount=0,shipping=0,eligibleIds=null,options={}){
+ const currency=options.currency||lines[0]?.p?.currency||'INR',ids=eligibleIds?new Set(eligibleIds.map(String)):null;
+ const gross=lines.map(x=>{if(!Number.isSafeInteger(Number(x.q))||Number(x.q)<1)throw Error('Invalid quantity');return M.mul(M.minor(x.p.price,currency),Number(x.q))}),eligible=gross.map((n,i)=>!ids||ids.has(String(lines[i].p._id))?n:0);
+ const subtotalMinor=M.add(...gross),eligibleTotal=M.add(...eligible),discountMinor=Math.min(M.minor(discount,currency),eligibleTotal),shares=M.allocate(discountMinor,eligible),shippingMinor=M.minor(shipping,currency);
+ const items=lines.map((x,i)=>{const paid=gross[i]-shares[i],rate=options.registered===false?0:Math.max(0,Number(x.p.taxRate)||0),inclusive=options.priceMode!=='exclusive',net=inclusive?M.net(paid,rate):paid,tax=inclusive?paid-net:M.percent(net,rate),total=M.add(net,tax);return{...x,q:Number(x.q),unitPriceMinor:M.minor(x.p.price,currency),lineGrossMinor:gross[i],lineDiscountMinor:shares[i],taxableValueMinor:net,taxAmountMinor:tax,lineTotalMinor:total,lineGross:M.major(gross[i],currency),lineDiscount:M.major(shares[i],currency),taxableValue:M.major(net,currency),taxRate:rate,taxAmount:M.major(tax,currency),lineTotal:M.major(total,currency)}});
+ const shippingRate=options.registered===false?0:options.shippingTaxRate||0,shippingNet=options.priceMode==='exclusive'?shippingMinor:M.net(shippingMinor,shippingRate),shippingTaxMinor=options.priceMode==='exclusive'?M.percent(shippingMinor,shippingRate):shippingMinor-shippingNet,shippingTotalMinor=M.add(shippingNet,shippingTaxMinor),taxAmountMinor=M.add(...items.map(x=>x.taxAmountMinor),shippingTaxMinor),taxableValueMinor=M.add(...items.map(x=>x.taxableValueMinor),shippingNet),grandTotalMinor=M.add(...items.map(x=>x.lineTotalMinor),shippingTotalMinor);
+ return{currency,priceMode:options.priceMode||'inclusive',moneyVersion:2,subtotalMinor,discountMinor,shippingMinor,shippingTaxMinor,shippingTotalMinor,taxableValueMinor,taxAmountMinor,grandTotalMinor,subtotal:M.major(subtotalMinor,currency),discount:M.major(discountMinor,currency),shippingCharge:M.major(shippingTotalMinor,currency),taxableValue:M.major(taxableValueMinor,currency),taxAmount:M.major(taxAmountMinor,currency),grandTotal:M.major(grandTotalMinor,currency),items};
+}
+function subtotal(lines,currency=lines[0]?.p?.currency||'INR'){return M.major(M.add(...lines.map(x=>M.mul(M.minor(x.p.price,currency),Number(x.q)))),currency)}
+module.exports={money,calculate,subtotal};

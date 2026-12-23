@@ -1,0 +1,68 @@
+.payment-platform{margin:20px 0;padding:18px;border:1px solid #b8c4d2;border-radius:12px}.payment-platform form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.payment-platform label{display:flex;flex-direction:column;gap:6px}.payment-platform label.payment-toggle{flex-direction:row;align-items:center}.payment-platform input,.payment-platform select{padding:9px;max-width:100%;box-sizing:border-box}.payment-platform .payment-wide{grid-column:1/-1}.payment-platform .payment-status-list{display:grid;gap:8px;margin-top:16px}.payment-platform .payment-ledger{overflow:auto;max-height:380px}.payment-platform table{width:100%;border-collapse:collapse}.payment-platform th,.payment-platform td{text-align:left;padding:8px;border-bottom:1px solid #bbc5d2;white-space:nowrap}.payment-error{color:#b91c1c}.payment-return{font:16px/1.6 system-ui,sans-serif;max-width:650px;margin:50px auto;padding:20px}.payment-return a,.payment-return button{display:inline-block;margin:8px;padding:10px}.payment-platform :focus-visible,.payment-return :focus-visible{outline:3px solid #1670ce;outline-offset:3px}@media(prefers-color-scheme:dark){.payment-error{color:#ff9999}}
+
+.commerce-review{max-width:min(580px,90vw);border:1px solid #9aa8b8;border-radius:12px;padding:24px;font:16px/1.5 system-ui,sans-serif}.commerce-review::backdrop{background:#0009}.commerce-review button{margin:8px}.commerce-settings textarea{width:100%;min-height:180px;box-sizing:border-box}.commerce-settings label{display:block;margin:12px 0}.commerce-settings input,.commerce-settings select{max-width:100%;padding:8px}
+
+/* Admin payment workspace: cards, focused tabs and order-style navigation. */
+#payments{--pay-edge:#e1d5dc;--pay-ink:#321c27;min-width:0}
+#payments [hidden]{display:none!important}
+#payments .payment-subtabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:6px;border:1px solid var(--pay-edge);background:#fff!important;border-radius:13px}
+#payments .payment-subtabs [role=tab]{min-height:44px;padding:5px 4px;font:inherit;font-weight:700;cursor:pointer;border-radius:8px;color:#582437;background:#fff}
+#payments .payment-subtabs [role=tab][aria-selected=true]{background:#c44f7a!important;border-color:#c44f7a!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:800;text-shadow:0 1px 1px #742340}
+#payments .payment-subtabs [role=tab]:focus-visible{outline:2px solid #a93562;outline-offset:2px}
+#payments .payment-subpane{min-width:0;margin-top:12px;padding:clamp(12px,3vw,22px);border:1px solid var(--pay-edge);border-radius:14px;overflow-wrap:anywhere}
+#payments .payment-subpane :is(input:not([type=checkbox]),select,textarea){max-width:100%;min-width:0;box-sizing:border-box}
+#payments .payment-subpane form,#payments .payment-subpane fieldset{min-width:0}
+#payments .payment-subpane fieldset{border:1px solid var(--pay-edge);border-radius:10px;padding:12px;margin:12px 0}
+#payments .payment-subpane fieldset label{display:grid;gap:5px}
+#payments [data-currency-options],#payments .pay-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
+#payments [data-currency-options]{grid-template-columns:repeat(auto-fit,minmax(68px,1fr))}
+#payments [data-currency-options] label{display:flex;align-items:center;gap:4px}
+#payments textarea{display:block;width:100%;resize:vertical;font-family:monospace}
+#payments .payment-ledger{overflow:auto;max-width:100%}
+#payments table{width:100%;border-collapse:collapse}
+#payments th,#payments td{padding:10px;white-space:normal;overflow-wrap:anywhere}
+#payments .ledger-controls,#payments .ledger-pager,#payments .ledger-pager>div,#payments .safety-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#payments .ledger-pager{justify-content:space-between;margin-top:14px}
+#payments .ledger-controls select{margin-inline:5px;min-height:40px}
+#payments .ledger-pager button{min-height:40px}
+#payments [data-recorded-payment-rows]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin:12px 0}
+#payments .recorded-card{padding:14px;border:1px solid var(--pay-edge);border-radius:13px;background:#fff;color:var(--pay-ink);min-width:0}
+#payments .recorded-card header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;position:static;padding:0;background:transparent}
+#payments .recorded-card h4{margin:4px 0;font-size:1.35rem}
+#payments .recorded-caption{font-size:.8rem;font-weight:700;text-transform:uppercase;color:#564456}
+#payments .recorded-badge{padding:4px 8px;border-radius:20px;background:#e2f4e9;color:#18533a;font-weight:700}
+#payments .recorded-card dl{display:grid;gap:7px;margin:10px 0}
+#payments .recorded-card dt{font-size:.78rem;color:#5f4f59}
+#payments .recorded-card dd{margin:2px 0;overflow-wrap:anywhere}
+#payments .recorded-card summary{cursor:pointer;color:#8c2953;font-weight:700}
+@media(max-width:640px){
+ #payments .payment-subtabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #payments .payment-ledger :is(table,tbody,tr){display:block}
+ #payments .payment-ledger thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #payments .payment-ledger tr{padding:8px;margin-bottom:10px;border:1px solid var(--pay-edge);border-radius:10px}
+ #payments .payment-ledger td{display:grid;grid-template-columns:minmax(85px,38%) minmax(0,1fr);gap:6px;padding:7px 3px}
+ #payments .payment-ledger td::before{content:attr(data-label);font-weight:700}
+}
+#payments .currency-workspace{background:#fff9fc;color:#382232}
+#payments .currency-workspace .currency-hero{position:static;padding:clamp(15px,3vw,26px);margin:0 0 16px;border-radius:14px;background:#842950;color:#fff;display:block}
+#payments .currency-hero h3{color:#fff;margin:6px 0;font-size:clamp(1.25rem,3vw,1.8rem)}
+#payments .currency-hero .muted{color:#ffedf5;margin:0;overflow-wrap:anywhere}
+#payments .currency-kicker{font-size:.72rem;letter-spacing:.12em;font-weight:800}
+#payments .currency-workspace fieldset{background:#fff;color:#382232;border-color:#e6ccd9;padding:clamp(12px,2vw,20px)}
+#payments .currency-workspace legend,#payments .currency-workspace h4{color:#782149;font-weight:800}
+#payments .currency-workspace h4{margin:14px 0 4px}
+#payments .currency-workspace .currency-check-row{display:flex!important;align-items:flex-start;gap:10px;padding:10px 0;min-height:40px}
+#payments .currency-workspace input[type=checkbox]{margin:2px 0 0;width:18px!important;height:18px!important;flex:0 0 18px;accent-color:#aa3562}
+#payments .currency-options-card>p{font-size:.9rem;line-height:1.5;color:#624955;margin:0 0 12px}
+#payments .currency-workspace [data-currency-options]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:8px}
+#payments .currency-workspace label.currency-option{display:grid!important;grid-template-columns:18px minmax(0,1fr);gap:4px 9px;align-items:center;padding:10px;border:1px solid #e9d5df;border-radius:10px;min-height:56px;background:#fff}
+#payments .currency-workspace .currency-option small{grid-column:2;color:#604654;line-height:1.2}
+#payments .currency-workspace .currency-option:has(input:checked){border-color:#ab4169;background:#fbedf4}
+#payments .currency-workspace .pay-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+#payments .currency-workspace :is(select,input:not([type=checkbox]),textarea){width:100%;min-height:44px;font-size:16px;border:1px solid #c8aebb;border-radius:8px;padding:8px;background:#fff;color:#382232}
+#payments .currency-workspace :focus-visible{outline:2px solid #982e57;outline-offset:2px}
+#payments .currency-workspace details{margin:15px 0;padding:12px;border-radius:10px;border:1px solid #e6ccd9;background:#fff9fc}
+#payments .currency-save{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #ebdae3;padding-top:10px}
+#payments .currency-status:empty{display:none}
+#payments .currency-status{padding:10px 12px;background:#f9eaf2;border-radius:8px}
+@media(max-width:520px){#payments .currency-workspace .pay-fields{grid-template-columns:1fr}#payments .currency-save button{width:100%}}
